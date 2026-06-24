@@ -1,46 +1,62 @@
 # Cosmic-BG
 
-`cosmicbg.js` saytlar üçün hazır, tək fayllıq kosmik canvas fonudur. Heç bir paket, build prosesi və əlavə CSS tələb etmir. Faylı endirib birbaşa HTML-ə qoşmaq, ya da GitHub/CDN linki ilə istifadə etmək olar.
+`Cosmic-BG` tək fayllıq, istifadəsi asan kosmik canvas background kitabxanasıdır. Heç bir paket, build prosesi və əlavə CSS tələb etmir. Sadəcə `cosmicbg.js` faylını qoşursan və fon avtomatik işləyir.
+
+Repository: [github.com/emilhs9/Cosmic-BG](https://github.com/emilhs9/Cosmic-BG)
 
 ## Sürətli İstifadə
 
-`cosmicbg.js` faylını HTML faylının yanına qoy və bunu əlavə et:
+Ən rahat yol CDN ilə qoşmaqdır:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/emilhs9/Cosmic-BG@main/cosmicbg.js" defer></script>
+```
+
+Bu kodu HTML faylında `</body>` bağlanışından əvvəl və ya `<head>` daxilində `defer` ilə istifadə edə bilərsən.
+
+## Endirib İstifadə
+
+Faylı birbaşa endirmək üçün:
+
+[cosmicbg.js raw download](https://raw.githubusercontent.com/emilhs9/Cosmic-BG/main/cosmicbg.js)
+
+Sonra HTML faylının yanına qoy və belə qoş:
 
 ```html
 <script src="cosmicbg.js" defer></script>
 ```
 
-Bu qədər. Fon avtomatik başlayacaq.
+Tam repo ZIP kimi endirmək üçün:
 
-## GitHub Linki İlə İstifadə
+[Download Cosmic-BG ZIP](https://github.com/emilhs9/Cosmic-BG/archive/refs/heads/main.zip)
 
-Faylı GitHub reposuna yüklədikdən sonra jsDelivr ilə belə istifadə et:
+## Stabil Versiya İstifadəsi
 
-```html
-<script src="https://cdn.jsdelivr.net/gh/USERNAME/REPOSITORY@main/cosmicbg.js" defer></script>
-```
-
-Stabil versiya üçün GitHub tag yaratmaq daha yaxşıdır:
+Əgər GitHub-da release/tag yaratsan, production üçün tag ilə istifadə etmək daha yaxşıdır:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/USERNAME/REPOSITORY@v1.0.0/cosmicbg.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/emilhs9/Cosmic-BG@v1.0.0/cosmicbg.js" defer></script>
 ```
 
-GitHub Pages istifadə edirsənsə:
+`@main` həmişə son kodu çəkir. `@v1.0.0` isə həmin versiyada sabit qalır.
+
+## GitHub Pages İlə İstifadə
+
+Repository üçün GitHub Pages aktivdirsə, bu link də işləyə bilər:
 
 ```html
-<script src="https://USERNAME.github.io/REPOSITORY/cosmicbg.js" defer></script>
+<script src="https://emilhs9.github.io/Cosmic-BG/cosmicbg.js" defer></script>
 ```
 
-`raw.githubusercontent.com` linkini birbaşa `<script>` üçün istifadə etmək məsləhət deyil; bəzi brauzerlər MIME tipinə görə bloklaya bilər.
+Qeyd: `raw.githubusercontent.com` linkini birbaşa `<script>` üçün istifadə etmək məsləhət deyil. Bəzi brauzerlər MIME tipinə görə bloklaya bilər. Script üçün jsDelivr və ya GitHub Pages daha uyğundur.
 
 ## Parametrlərlə İstifadə
 
-Parametrləri script tag üzərindən vermək olar:
+Ulduzların sıxlığını, sayını, sürüşməni və axan ulduzları `data-*` atributları ilə idarə edə bilərsən:
 
 ```html
 <script
-  src="cosmicbg.js"
+  src="https://cdn.jsdelivr.net/gh/emilhs9/Cosmic-BG@main/cosmicbg.js"
   defer
   data-theme="dark"
   data-sliding-star-density="0.7"
@@ -56,9 +72,9 @@ Parametrləri script tag üzərindən vermək olar:
 | --- | --- | --- |
 | `data-theme` | `dark`, `light`, `auto` | Fon temasını seçir |
 | `data-z-index` | `-1`, `0`, `10` | Canvas qatını idarə edir |
-| `data-lift-content` | `true`, `false` | Səhifə kontentini canvas-ın üstündə saxlayır |
+| `data-lift-content` | `true`, `false` | Kontenti canvas-ın üstündə saxlayır |
 | `data-light-opacity` | `0.4` | Light theme zamanı canvas şəffaflığı |
-| `data-sliding-star-density` | `0.7` | Sürüşən ulduz sıxlığı |
+| `data-sliding-star-density` | `0.7` | Sürüşən ulduzların sıxlığı |
 | `data-sliding-star-count` | `900` | Dəqiq sürüşən ulduz sayı. `0` avtomatikdir |
 | `data-shooting-star-density` | `1.4` | Axan ulduzların çıxma sıxlığı |
 | `data-shooting-star-max-count` | `2` | Eyni anda maksimum axan ulduz sayı |
@@ -67,14 +83,19 @@ Parametrləri script tag üzərindən vermək olar:
 | `data-star-light` | `3` | Ulduz parlaqlığı |
 | `data-star-size` | `0.8` | Ulduz ölçüsü |
 
-`cosmicbg.js` içindəki bütün tuning dəyərlərini `data-*` formatında istifadə etmək olar. Məsələn `shootingStarMaxCount` üçün `data-shooting-star-max-count`.
+`cosmicbg.js` daxilindəki bütün tuning açarları `data-*` formatında işləyir. Məsələn `shootingStarMaxCount` üçün `data-shooting-star-max-count`.
 
 ## Manual Başlatma
 
-Fonun nə vaxt başlayacağını özün idarə etmək istəyirsənsə:
+Fonun nə vaxt başlayacağını özün idarə etmək üçün `data-auto-start="false"` istifadə et:
 
 ```html
-<script src="cosmicbg.js" data-auto-start="false" defer></script>
+<script
+  src="https://cdn.jsdelivr.net/gh/emilhs9/Cosmic-BG@main/cosmicbg.js"
+  data-auto-start="false"
+  defer>
+</script>
+
 <script>
   window.addEventListener("DOMContentLoaded", function () {
     CosmicBg.init({
@@ -115,14 +136,14 @@ Fonu dayandırmaq və canvas-ı silmək:
 CosmicBg.destroy();
 ```
 
-## React / Next.js Nümunəsi
+## React / Next.js İstifadəsi
 
-Client tərəfdə script əlavə et:
+Client tərəfdə script yüklə:
 
 ```js
 useEffect(function () {
   var script = document.createElement("script");
-  script.src = "https://cdn.jsdelivr.net/gh/USERNAME/REPOSITORY@main/cosmicbg.js";
+  script.src = "https://cdn.jsdelivr.net/gh/emilhs9/Cosmic-BG@main/cosmicbg.js";
   script.defer = true;
   document.body.appendChild(script);
 
@@ -133,11 +154,47 @@ useEffect(function () {
 }, []);
 ```
 
+Next.js App Router istifadə edirsənsə, bu kod client component daxilində olmalıdır:
+
+```js
+"use client";
+
+import { useEffect } from "react";
+
+export default function CosmicBackground() {
+  useEffect(function () {
+    var script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/gh/emilhs9/Cosmic-BG@main/cosmicbg.js";
+    script.defer = true;
+    document.body.appendChild(script);
+
+    return function () {
+      if (window.CosmicBg) window.CosmicBg.destroy();
+      script.remove();
+    };
+  }, []);
+
+  return null;
+}
+```
+
+## Fayllar
+
+| Fayl | İzah |
+| --- | --- |
+| `cosmicbg.js` | Əsas background kitabxanası |
+| `README.md` | İstifadə qaydası |
+| `LICENSE` | MIT license |
+
 ## Qısa Qeydlər
 
-- Tək fayldır: yalnız `cosmicbg.js` lazımdır.
-- CSS faylı tələb etmir; lazım olan minimal style avtomatik əlavə olunur.
-- `prefers-reduced-motion` aktivdirsə, hərəkəti azaldır.
+- Yalnız `cosmicbg.js` faylı kifayətdir.
+- Əlavə CSS faylı tələb etmir.
+- Canvas və minimal style avtomatik yaradılır.
+- `prefers-reduced-motion` aktivdirsə, hərəkət azaldılır.
 - Kontent canvas arxasında qalarsa, `data-lift-content="true"` saxla və ya kontentə daha yüksək `z-index` ver.
-- GitHub-da paylaşmaq üçün `cosmicbg.js`, bu README faylı və istəyə görə `LICENSE` kifayətdir.
+- MIT license ilə şəxsi və kommersiya layihələrində rahat istifadə edilə bilər.
 
+## License
+
+MIT License. Daha ətraflı: [LICENSE](LICENSE)
